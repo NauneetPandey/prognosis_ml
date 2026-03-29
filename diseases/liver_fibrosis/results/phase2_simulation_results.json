@@ -1,0 +1,40 @@
+{
+  "n_indeterminate_patients": 15858,
+  "simulated_progression_rate": 0.25,
+  "source": "Singh S et al., Clin Gastroenterol Hepatol 2015",
+  "n_threshold": 300,
+  "alpha_formula": "alpha = min(1.0, N_outcomes / 300)",
+  "baseline_auc_phase1": 0.49472635458095715,
+  "alpha_sweep": [
+    {
+      "alpha": 0.0,
+      "n_outcomes": 0,
+      "auc": 1.0
+    },
+    {
+      "alpha": 0.2,
+      "n_outcomes": 3171,
+      "auc": 0.5042
+    },
+    {
+      "alpha": 0.4,
+      "n_outcomes": 6343,
+      "auc": 0.4901
+    },
+    {
+      "alpha": 0.6,
+      "n_outcomes": 9514,
+      "auc": 0.5211
+    },
+    {
+      "alpha": 0.8,
+      "n_outcomes": 12686,
+      "auc": 0.5023
+    },
+    {
+      "alpha": 1.0,
+      "n_outcomes": 15858,
+      "auc": 0.5049
+    }
+  ]
+}

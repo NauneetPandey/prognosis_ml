@@ -1,0 +1,263 @@
+{
+  "_comment": "canonical_name -> { loinc: primary LOINC code, aliases: [test_name variants], unit: canonical unit }",
+  "_source": "NidaanKosh EDA, LOINC database",
+
+  "glucose_fasting": {
+    "loinc": "1558-6",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Glucose Fasting", "GLUCOSE FASTING", "Blood Glucose Fasting",
+      "Glucose (Fasting)", "Glucose fasting", "Fasting Blood Glucose",
+      "FASTING BLOOD GLUCOSE", "FBS", "FBG", "Glucose", "GLUCOSE"
+    ]
+  },
+  "hba1c": {
+    "loinc": "4548-4",
+    "canonical_unit": "% (NGSP)",
+    "aliases": [
+      "HbA1c", "HbA1C", "HBA1C", "Glycosylated Haemoglobin-HbA1c",
+      "Glycosylated Hemoglobin (HbA1c)", "HbA1c (HPLC)", "GLYCOSYLATED HEMOGLOBIN (HbA1c)",
+      "Hbalc (Glycosylated Hemoglobin)", "Glycosylated Haemoglobin", "Glycosylated Hemoglobin",
+      "HbA1c (Glycated Haemoglobin)", "HbA1C- Glycated Haemoglobin",
+      "HbA1c (HPLC NGSP Certified)", "Glycated Hemoglobin"
+    ]
+  },
+  "ast": {
+    "loinc": "1920-8",
+    "canonical_unit": "U/L",
+    "aliases": [
+      "AST", "SGOT", "Aspartate Aminotransferase", "ASPARTATE AMINOTRANSFERASE",
+      "ASPARTATE AMINOTRANSFERASE (SGOT)", "AST/SGOT", "ASPARTATE AMINOTRANSFERASE (SGOT )",
+      "Aspartate Aminotransferase (AST/SGOT)"
+    ]
+  },
+  "alt": {
+    "loinc": "1742-6",
+    "canonical_unit": "U/L",
+    "aliases": [
+      "ALT", "SGPT", "Alanine Transaminase", "ALANINE TRANSAMINASE",
+      "ALANINE TRANSAMINASE (SGPT)", "ALT/SGPT", "Alanine Aminotransferase",
+      "ALANINE AMINOTRANSFERASE (SGPT)", "ALANINE TRANSAMINASE (SGPT)",
+      "Alanine Aminotransferase (ALT/SGPT)"
+    ]
+  },
+  "platelets": {
+    "loinc": "26515-7",
+    "canonical_unit": "thou/µL",
+    "aliases": [
+      "Platelet Count", "PLATELET COUNT", "Platelet count",
+      "Platelets", "PLATELETS", "PLT"
+    ]
+  },
+  "triglycerides": {
+    "loinc": "2571-8",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Triglycerides", "TRIGLYCERIDES", "Triglyceride", "TRIGLYCERIDE",
+      "Serum Triglycerides", "TG", "Tri Glycerides"
+    ]
+  },
+  "hdl": {
+    "loinc": "2085-9",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "HDL Cholesterol", "HDL CHOLESTEROL", "HDL", "H.D.L. Cholesterol",
+      "HDL-Cholesterol", "HDL-C", "High Density Lipoprotein",
+      "HIGH DENSITY LIPOPROTEIN CHOLESTEROL", "HDL Cholesterol (Direct)"
+    ]
+  },
+  "ldl": {
+    "loinc": "2089-1",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "LDL Cholesterol", "LDL CHOLESTEROL", "LDL", "LDL-Cholesterol",
+      "LDL-C", "Low Density Lipoprotein", "LDL Cholesterol (Direct)",
+      "LDL CHOLESTEROL (DIRECT)", "LDL (Calculated)"
+    ]
+  },
+  "total_cholesterol": {
+    "loinc": "2093-3",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Total Cholesterol", "TOTAL CHOLESTEROL", "Cholesterol Total",
+      "CHOLESTEROL TOTAL", "Cholesterol", "CHOLESTEROL", "T.Cholesterol",
+      "Serum Total Cholesterol"
+    ]
+  },
+  "creatinine": {
+    "loinc": "2160-0",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Creatinine", "CREATININE", "Serum Creatinine", "SERUM CREATININE",
+      "Creatinine (Serum)", "S.Creatinine"
+    ]
+  },
+  "uric_acid": {
+    "loinc": "3084-1",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Uric Acid", "URIC ACID", "Uric acid", "Serum Uric Acid",
+      "SERUM URIC ACID", "S.Uric Acid"
+    ]
+  },
+  "haemoglobin": {
+    "loinc": "718-7",
+    "canonical_unit": "g/dL",
+    "aliases": [
+      "Haemoglobin", "Hemoglobin", "HAEMOGLOBIN", "HEMOGLOBIN",
+      "Hb", "HB", "Hgb", "HGB"
+    ]
+  },
+  "albumin": {
+    "loinc": "1751-7",
+    "canonical_unit": "g/dL",
+    "aliases": [
+      "Albumin", "ALBUMIN", "Albumin Serum", "ALBUMIN SERUM",
+      "Serum Albumin", "S.Albumin"
+    ]
+  },
+  "alp": {
+    "loinc": "6768-6",
+    "canonical_unit": "U/L",
+    "aliases": [
+      "Alkaline Phosphatase", "ALKALINE PHOSPHATASE", "ALP",
+      "Alk Phos", "ALK PHOSPHATASE", "Serum ALP"
+    ]
+  },
+  "ggt": {
+    "loinc": "2324-2",
+    "canonical_unit": "U/L",
+    "aliases": [
+      "GGT", "Gamma GT", "Gamma-GT", "GAMMA GT",
+      "Gamma Glutamyl Transferase", "GAMMA GLUTAMYL TRANSFERASE",
+      "Gamma Glutamyl Transpeptidase", "GGT (Gamma GT)"
+    ]
+  },
+  "bilirubin_total": {
+    "loinc": "1975-2",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Bilirubin Total", "BILIRUBIN TOTAL", "Total Bilirubin",
+      "TOTAL BILIRUBIN", "Bilirubin (Total)", "T.Bilirubin"
+    ]
+  },
+  "bilirubin_direct": {
+    "loinc": "1968-7",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Bilirubin Direct", "BILIRUBIN DIRECT", "Direct Bilirubin",
+      "DIRECT BILIRUBIN", "Bilirubin -Direct", "BILIRUBIN -DIRECT",
+      "D.Bilirubin", "Conjugated Bilirubin"
+    ]
+  },
+  "bilirubin_indirect": {
+    "loinc": "1971-1",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Bilirubin Indirect", "BILIRUBIN INDIRECT", "Indirect Bilirubin",
+      "INDIRECT BILIRUBIN", "Bilirubin (Indirect)", "I.Bilirubin"
+    ]
+  },
+  "protein_total": {
+    "loinc": "2885-2",
+    "canonical_unit": "g/dL",
+    "aliases": [
+      "Total Protein", "TOTAL PROTEIN", "Protein Total",
+      "PROTEIN TOTAL", "T.Protein", "Serum Total Protein"
+    ]
+  },
+  "globulin": {
+    "loinc": "10834-0",
+    "canonical_unit": "g/dL",
+    "aliases": [
+      "Globulin", "GLOBULIN", "Serum Globulin", "Total Globulin",
+      "TOTAL GLOBULIN"
+    ]
+  },
+  "ag_ratio": {
+    "loinc": "1759-0",
+    "canonical_unit": "ratio",
+    "aliases": [
+      "A/G Ratio", "AG RATIO", "A/G ratio", "Albumin/Globulin Ratio",
+      "Albumin Globulin Ratio", "A:G Ratio"
+    ]
+  },
+  "egfr": {
+    "loinc": "62238-1",
+    "canonical_unit": "mL/min/1.73m²",
+    "aliases": [
+      "eGFR", "EGFR", "Estimated GFR", "GFR (Estimated)",
+      "eGFR (CKD-EPI)", "Glomerular Filtration Rate (eGFR)"
+    ]
+  },
+  "urea": {
+    "loinc": "3091-6",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Urea", "UREA", "Blood Urea", "BLOOD UREA", "BU",
+      "Serum Urea", "S.Urea"
+    ]
+  },
+  "bun": {
+    "loinc": "3094-0",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "BUN", "Blood Urea Nitrogen", "BLOOD UREA NITROGEN",
+      "Urea Nitrogen", "BUN (Blood Urea Nitrogen)"
+    ]
+  },
+  "sodium": {
+    "loinc": "2951-2",
+    "canonical_unit": "mEq/L",
+    "aliases": [
+      "Sodium", "SODIUM", "Na", "Serum Sodium", "S.Sodium"
+    ]
+  },
+  "potassium": {
+    "loinc": "2823-3",
+    "canonical_unit": "mEq/L",
+    "aliases": [
+      "Potassium", "POTASSIUM", "K", "Serum Potassium", "S.Potassium"
+    ]
+  },
+  "tsh": {
+    "loinc": "3016-3",
+    "canonical_unit": "µIU/mL",
+    "aliases": [
+      "TSH", "Thyroid Stimulating Hormone", "THYROID STIMULATING HORMONE",
+      "T.S.H.", "TSH (Sensitive)", "Sensitive TSH", "3rd Gen TSH"
+    ]
+  },
+  "wbc": {
+    "loinc": "6690-2",
+    "canonical_unit": "thou/µL",
+    "aliases": [
+      "WBC", "White Blood Cell Count", "WHITE BLOOD CELL COUNT",
+      "Total WBC", "Total Leukocyte Count", "TLC", "Leukocyte Count"
+    ]
+  },
+  "rbc": {
+    "loinc": "789-8",
+    "canonical_unit": "million/µL",
+    "aliases": [
+      "RBC", "Red Blood Cell Count", "RED BLOOD CELL COUNT",
+      "Total RBC", "Erythrocyte Count"
+    ]
+  },
+  "vldl": {
+    "loinc": "13458-5",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "VLDL", "VLDL Cholesterol", "VLDL-C", "Very Low Density Lipoprotein",
+      "VERY LOW DENSITY LIPOPROTEIN CHOLESTEROL"
+    ]
+  },
+  "non_hdl": {
+    "loinc": "43396-1",
+    "canonical_unit": "mg/dL",
+    "aliases": [
+      "Non-HDL Cholesterol", "NON-HDL CHOLESTEROL", "Non HDL Cholesterol",
+      "NON HDL", "Non HDL", "non_hdl"
+    ]
+  }
+}

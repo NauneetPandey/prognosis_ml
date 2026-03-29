@@ -1,0 +1,18 @@
+Algorithm,AUC-ROC,AUC-PR,Brier Score,F1 (macro),N
+LightGBM_p0,1.0,0.9998,0.0008,0.9964,10418
+RandomForest_p0,1.0,0.9999,0.0164,0.919,10418
+GradientBoosting_p2,1.0,1.0,0.0,1.0,10418
+GradientBoosting_p1,1.0,1.0,0.0,1.0,10418
+GradientBoosting_p0,1.0,1.0,0.0,1.0,10418
+RandomForest_p2,1.0,1.0,0.0014,1.0,10418
+LightGBM_p1,1.0,0.9998,0.0008,0.9964,10418
+RandomForest_p1,1.0,1.0,0.0038,0.9991,10418
+XGBoost_p2,1.0,0.9998,0.0009,0.9952,10418
+XGBoost_p1,1.0,0.9998,0.0009,0.9952,10418
+XGBoost_p0,1.0,0.9998,0.0008,0.9958,10418
+LightGBM_p3,1.0,0.9999,0.0007,0.996,10418
+LightGBM_p2,1.0,0.9998,0.0008,0.996,10418
+LogisticRegression_p1,0.9516,0.8144,0.0636,0.7418,10418
+LogisticRegression_p2,0.9516,0.8144,0.0636,0.7418,10418
+LogisticRegression_p3,0.9516,0.8144,0.0636,0.7418,10418
+LogisticRegression_p0,0.9515,0.8141,0.0637,0.7408,10418

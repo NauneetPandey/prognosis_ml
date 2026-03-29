@@ -1,0 +1,51 @@
+{
+  "simulation_type": "synthetic_phase2",
+  "n_pre_diabetes_patients": 27144,
+  "simulated_conversion_rate": 0.2,
+  "source": "Anjana RM et al., Diabetologia 2015 (CURES study)",
+  "n_threshold": 500,
+  "alpha_formula": "alpha = min(1.0, N_outcomes / 500)",
+  "baseline_auc_phase1": 0.5001429748989706,
+  "alpha_sweep_results": [
+    {
+      "alpha": 0.0,
+      "n_outcomes": 0,
+      "auc": 1.0
+    },
+    {
+      "alpha": 0.1,
+      "n_outcomes": 2714,
+      "auc": 0.4868
+    },
+    {
+      "alpha": 0.2,
+      "n_outcomes": 5428,
+      "auc": 0.5082
+    },
+    {
+      "alpha": 0.3,
+      "n_outcomes": 8143,
+      "auc": 0.4924
+    },
+    {
+      "alpha": 0.5,
+      "n_outcomes": 13572,
+      "auc": 0.5022
+    },
+    {
+      "alpha": 0.7,
+      "n_outcomes": 19000,
+      "auc": 0.5031
+    },
+    {
+      "alpha": 0.9,
+      "n_outcomes": 24429,
+      "auc": 0.5037
+    },
+    {
+      "alpha": 1.0,
+      "n_outcomes": 27144,
+      "auc": 0.503
+    }
+  ]
+}

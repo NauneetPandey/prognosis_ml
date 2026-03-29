@@ -1,0 +1,82 @@
+{
+  "disease": "diabetes",
+  "icd10": "E11",
+  "display_name": "Type 2 Diabetes Mellitus (T2DM)",
+  "description": "3-year risk of developing T2DM based on blood biomarkers",
+  "population": "Indian adults (18+)",
+
+  "phase1": {
+    "description": "Knowledge distillation — train model to replicate HbA1c/FG classification and IDRS scoring",
+    "primary_calculator": "hba1c_fg_classification",
+    "secondary_calculator": "idrs",
+    "target_type": "multiclass",
+    "n_classes": 3,
+    "class_labels": {
+      "0": "normal",
+      "1": "pre-diabetes",
+      "2": "diabetes"
+    },
+    "dataset": "nidaankosh",
+    "note": "NidaanKosh is cross-sectional. This does NOT predict future outcomes."
+  },
+
+  "phase2": {
+    "description": "Outcome fine-tuning — binary prediction of T2DM development within 1-3 years",
+    "target_type": "binary",
+    "n_classes": 2,
+    "class_labels": {
+      "0": "no_progression",
+      "1": "progressed_to_t2dm"
+    },
+    "outcome_definition": "HbA1c >= 6.5% OR fasting glucose >= 126 mg/dL at follow-up visit",
+    "time_horizon_years": [1, 3],
+    "alpha_threshold_n": 500,
+    "alpha_formula": "alpha = min(1.0, N_outcomes / 500)",
+    "minimum_labeled_transitions": 500,
+    "dataset": "longitudinal_outcomes",
+    "status": "PENDING — awaiting ICMR-INDIAB or MDRF-CURES MoU"
+  },
+
+  "features": {
+    "primary": ["glucose_fasting", "hba1c"],
+    "secondary": ["triglycerides", "hdl", "total_cholesterol", "ldl", "non_hdl"],
+    "tertiary": ["uric_acid", "alt", "ast", "ggt", "creatinine", "haemoglobin"],
+    "engineered": ["tg_hdl_ratio", "ast_alt_ratio", "non_hdl_calc"]
+  },
+
+  "thresholds": {
+    "hba1c_normal_upper": 5.7,
+    "hba1c_prediabetes_upper": 6.4,
+    "hba1c_diabetes_lower": 6.5,
+    "fasting_glucose_normal_upper": 99,
+    "fasting_glucose_prediabetes_upper": 125,
+    "fasting_glucose_diabetes_lower": 126,
+    "sources": [
+      "ADA Standards of Medical Care in Diabetes 2024",
+      "ICMR Clinical Practice Guidelines for Diabetes 2018"
+    ]
+  },
+
+  "idrs_thresholds": {
+    "low_risk_upper": 29,
+    "moderate_risk_lower": 30,
+    "moderate_risk_upper": 50,
+    "high_risk_lower": 60,
+    "source": "Mohan et al., JAPI 2005 — Indian Diabetes Risk Score"
+  },
+
+  "evaluation": {
+    "primary_metric": "auc_roc",
+    "target_phase1_auc": 0.85,
+    "target_phase2_auc": 0.80,
+    "minimum_acceptable_auc": 0.75,
+    "calibration_target_brier": 0.15
+  },
+
+  "algorithm_comparison": {
+    "candidates": ["LightGBM", "XGBoost", "LogisticRegression", "RandomForest", "GradientBoosting"],
+    "cv_folds": 5,
+    "split": { "train": 0.70, "val": 0.15, "test": 0.15 },
+    "stratify_by": "target"
+  }
+}

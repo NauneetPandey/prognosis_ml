@@ -1,0 +1,41 @@
+# Python
+prognosai_env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Data — NidaanKosh is proprietary, never commit
+data/nidaankosh/
+data/synthetic/
+outputs/nidaankosh_wide*.parquet
+
+# Models — large binaries, use DVC or model registry instead
+diseases/*/models/*.joblib
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Test / coverage cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code local settings (keep .claude/settings.json for shared config)
+.claude/settings.local.json

@@ -1,0 +1,144 @@
+{
+  "_comment": "biomarker -> list of {from_unit_patterns, to_unit, factor, method}. 'factor' = multiply input to get canonical. 'method' = formula name if non-linear.",
+  "_sources": "Section H of PrognosAI master instruction; NABL India lab standards",
+
+  "glucose_fasting": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["mmol/l", "mmol/L"], "factor": 18.018 },
+      { "from_patterns": ["mg/l", "mg/L"], "factor": 0.1, "note": "NidaanKosh bug — some records store in mg/L" }
+    ],
+    "outlier_threshold": { "min": 30, "max": 800, "note": "Values >1000 in mg/dL likely mg/L — apply ÷10" }
+  },
+
+  "hba1c": {
+    "canonical_unit": "% (NGSP)",
+    "conversions": [
+      { "from_patterns": ["mmol/mol", "mmol/mol (IFCC)", "IFCC", "mol/mol"], "method": "ifcc_to_ngsp",
+        "formula": "ngsp_percent = (ifcc_mmol_mol / 10.929) + 2.15",
+        "note": "IFCC to NGSP conversion per IFCC-NGSP Network agreement" }
+    ],
+    "outlier_threshold": { "min": 3.0, "max": 20.0, "note": "Values 20-150 likely mmol/mol — apply IFCC conversion" }
+  },
+
+  "total_cholesterol": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["mmol/l", "mmol/L"], "factor": 38.67 }
+    ]
+  },
+
+  "hdl": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["mmol/l", "mmol/L"], "factor": 38.67 }
+    ]
+  },
+
+  "ldl": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["mmol/l", "mmol/L"], "factor": 38.67 }
+    ]
+  },
+
+  "triglycerides": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["mmol/l", "mmol/L"], "factor": 88.57 }
+    ]
+  },
+
+  "creatinine": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["umol/l", "µmol/L", "umol/L", "micromol/L"], "factor": 0.011312,
+        "note": "1 µmol/L = 1/88.42 mg/dL" }
+    ],
+    "outlier_threshold": { "min": 0.3, "max": 20.0, "note": "Values >50 likely µmol/L — apply ÷88.42" }
+  },
+
+  "uric_acid": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["umol/l", "µmol/L", "umol/L"], "factor": 0.016807,
+        "note": "1 µmol/L = 1/59.48 mg/dL" }
+    ]
+  },
+
+  "bun": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["mmol/l", "mmol/L"], "factor": 2.801 }
+    ]
+  },
+
+  "urea": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["mmol/l", "mmol/L"], "factor": 6.006 }
+    ]
+  },
+
+  "calcium": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["mmol/l", "mmol/L"], "factor": 4.008 }
+    ]
+  },
+
+  "haemoglobin": {
+    "canonical_unit": "g/dL",
+    "conversions": [
+      { "from_patterns": ["g/l", "g/L"], "factor": 0.1 }
+    ]
+  },
+
+  "bilirubin_total": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["umol/l", "µmol/L", "umol/L"], "factor": 0.058480,
+        "note": "1 µmol/L = 1/17.1 mg/dL" }
+    ]
+  },
+
+  "bilirubin_direct": {
+    "canonical_unit": "mg/dL",
+    "conversions": [
+      { "from_patterns": ["umol/l", "µmol/L", "umol/L"], "factor": 0.058480 }
+    ]
+  },
+
+  "albumin": {
+    "canonical_unit": "g/dL",
+    "conversions": [
+      { "from_patterns": ["g/l", "g/L"], "factor": 0.1 }
+    ]
+  },
+
+  "protein_total": {
+    "canonical_unit": "g/dL",
+    "conversions": [
+      { "from_patterns": ["g/l", "g/L"], "factor": 0.1 }
+    ]
+  },
+
+  "iron": {
+    "canonical_unit": "µg/dL",
+    "conversions": [
+      { "from_patterns": ["umol/l", "µmol/L", "umol/L"], "factor": 5.585 }
+    ]
+  },
+
+  "platelets": {
+    "canonical_unit": "thou/µL",
+    "conversions": [
+      { "from_patterns": ["10^3/ul", "10^3/uL", "10³/uL", "x10^3/ul", "x 10^3/ul", "x 10 3 / ul"],
+        "factor": 1.0, "note": "10^3/µL = thou/µL, same value" },
+      { "from_patterns": ["thou/mm3", "thou/mm³", "thousands/mm3", "lakh/cumm"],
+        "factor": 1.0, "note": "Same order of magnitude" },
+      { "from_patterns": ["/cumm", "/mm3", "/mm³", "cells/mm3"],
+        "factor": 0.001, "note": "Absolute count → thou/µL" }
+    ]
+  }
+}

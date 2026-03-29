@@ -1,0 +1,207 @@
+{
+  "n_patients": 99998,
+  "n_biomarker_columns": 21,
+  "gender_distribution": {
+    "male": 57346,
+    "female": 42652
+  },
+  "age_stats": {
+    "mean": 47.8,
+    "std": 14.9,
+    "min": 17.0,
+    "max": 105.0
+  },
+  "null_pct_per_column": {
+    "glucose_fasting": 33.65,
+    "globulin": 33.27,
+    "ggt": 30.6,
+    "hba1c": 25.54,
+    "platelets": 23.09,
+    "non_hdl": 21.65,
+    "alp": 19.89,
+    "ag_ratio": 19.41,
+    "bilirubin_direct": 17.91,
+    "protein_total": 17.7,
+    "albumin": 17.19,
+    "bilirubin_total": 16.88,
+    "uric_acid": 15.81,
+    "ast": 13.65,
+    "alt": 10.86,
+    "creatinine": 6.81,
+    "ldl": 4.73,
+    "hdl": 3.95,
+    "triglycerides": 2.73,
+    "total_cholesterol": 0.45,
+    "haemoglobin": 0.3
+  },
+  "value_ranges": {
+    "ag_ratio": {
+      "n": 80592,
+      "min": 0.05,
+      "p5": 1.05,
+      "median": 1.48,
+      "p95": 2.05,
+      "max": 205.0
+    },
+    "albumin": {
+      "n": 82812,
+      "min": 1.0,
+      "p5": 3.6,
+      "median": 4.27,
+      "p95": 4.86,
+      "max": 6.0
+    },
+    "alp": {
+      "n": 80112,
+      "min": 10.0,
+      "p5": 49.995,
+      "median": 84.0,
+      "p95": 148.0,
+      "max": 1827.0
+    },
+    "alt": {
+      "n": 89135,
+      "min": 5.0,
+      "p5": 10.9,
+      "median": 24.0,
+      "p95": 74.4,
+      "max": 3105.0
+    },
+    "ast": {
+      "n": 86344,
+      "min": 5.0,
+      "p5": 14.0,
+      "median": 23.76,
+      "p95": 54.5,
+      "max": 2871.0
+    },
+    "bilirubin_direct": {
+      "n": 82093,
+      "min": 0.0,
+      "p5": 0.09,
+      "median": 0.19,
+      "p95": 0.42,
+      "max": 95.0
+    },
+    "bilirubin_total": {
+      "n": 83121,
+      "min": 0.03,
+      "p5": 0.3,
+      "median": 0.59,
+      "p95": 1.32,
+      "max": 50.0
+    },
+    "creatinine": {
+      "n": 93184,
+      "min": 0.3,
+      "p5": 0.52,
+      "median": 0.8,
+      "p95": 1.3,
+      "max": 19.405
+    },
+    "ggt": {
+      "n": 69401,
+      "min": 5.0,
+      "p5": 11.3,
+      "median": 24.0,
+      "p95": 88.0,
+      "max": 2893.0
+    },
+    "globulin": {
+      "n": 66731,
+      "min": 0.0,
+      "p5": 2.19,
+      "median": 2.9,
+      "p95": 3.72,
+      "max": 390.0
+    },
+    "glucose_fasting": {
+      "n": 66350,
+      "min": 30.0,
+      "p5": 77.0,
+      "median": 98.0,
+      "p95": 216.3,
+      "max": 742.8
+    },
+    "haemoglobin": {
+      "n": 99700,
+      "min": 3.0,
+      "p5": 10.0,
+      "median": 13.4,
+      "p95": 16.2,
+      "max": 21.1
+    },
+    "hba1c": {
+      "n": 74456,
+      "min": 3.0,
+      "p5": 4.9,
+      "median": 6.0,
+      "p95": 10.3,
+      "max": 19.901
+    },
+    "hdl": {
+      "n": 96048,
+      "min": 5.0,
+      "p5": 29.0,
+      "median": 43.4,
+      "p95": 64.0,
+      "max": 196.1
+    },
+    "ldl": {
+      "n": 95267,
+      "min": 10.0,
+      "p5": 49.0,
+      "median": 106.2,
+      "p95": 172.294,
+      "max": 508.0
+    },
+    "non_hdl": {
+      "n": 78345,
+      "min": 0.16,
+      "p5": 72.0,
+      "median": 134.5,
+      "p95": 211.1,
+      "max": 14491.0
+    },
+    "platelets": {
+      "n": 76910,
+      "min": 10.0,
+      "p5": 141.0,
+      "median": 251.0,
+      "p95": 399.0,
+      "max": 1196.0
+    },
+    "protein_total": {
+      "n": 82299,
+      "min": 3.0,
+      "p5": 6.299,
+      "median": 7.15,
+      "p95": 8.05,
+      "max": 11.97
+    },
+    "total_cholesterol": {
+      "n": 99548,
+      "min": 50.0,
+      "p5": 112.0,
+      "median": 179.0,
+      "p95": 257.0,
+      "max": 734.0
+    },
+    "triglycerides": {
+      "n": 97265,
+      "min": 22.0,
+      "p5": 61.734,
+      "median": 133.7,
+      "p95": 333.288,
+      "max": 2780.6
+    },
+    "uric_acid": {
+      "n": 84193,
+      "min": 1.0,
+      "p5": 3.0,
+      "median": 5.2,
+      "p95": 7.9,
+      "max": 17.88
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "_comment": "Append-only experiment log. Each entry is one model training run. Do NOT delete old entries.",
+  "_schema": {
+    "run_id": "unique string, e.g. diabetes_lgbm_20260329_001",
+    "timestamp": "ISO 8601",
+    "disease": "diabetes | liver_fibrosis | ckd | cvd | thyroid",
+    "phase": "1 | 2",
+    "algorithm": "LightGBM | XGBoost | LogisticRegression | RandomForest | GradientBoosting",
+    "dataset": "nidaankosh | ilpd | synthetic | mixed",
+    "n_train": "int",
+    "n_val": "int",
+    "n_test": "int",
+    "hyperparameters": "object",
+    "features": [
+      "list",
+      "of",
+      "feature",
+      "names"
+    ],
+    "target": "string description of target variable",
+    "val_metrics": {
+      "auc_roc": "float",
+      "auc_pr": "float",
+      "brier_score": "float",
+      "f1_macro": "float"
+    },
+    "test_metrics": {
+      "note": "only filled for FINAL model, not CV folds"
+    },
+    "training_time_seconds": "float",
+    "model_checkpoint": "relative path to saved model",
+    "notes": "any relevant observations"
+  },
+  "runs": [
+    {
+      "run_id": "diabetes_lgbm_phase1_20260329_183322",
+      "timestamp": "2026-03-29T18:33:22.733220+00:00",
+      "disease": "diabetes",
+      "phase": 1,
+      "algorithm": "LightGBM",
+      "dataset": "nidaankosh",
+      "n_train": 76640,
+      "n_test": 13525,
+      "hyperparameters": {
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "n_estimators": 200
+      },
+      "features": [
+        "glucose_fasting",
+        "hba1c",
+        "triglycerides",
+        "hdl",
+        "total_cholesterol",
+        "ldl",
+        "non_hdl",
+        "uric_acid",
+        "alt",
+        "ast",
+        "ggt",
+        "creatinine",
+        "haemoglobin",
+        "tg_hdl_ratio",
+        "ast_alt_ratio",
+        "non_hdl_calc"
+      ],
+      "target": "diabetes_status (0=normal, 1=prediabetes, 2=diabetes)",
+      "val_metrics": {
+        "auc_roc": 1.0,
+        "auc_pr": 1.0,
+        "brier_score": 0.0002,
+        "f1_macro": 0.9997
+      },
+      "test_metrics": {
+        "auc_roc": 1.0,
+        "auc_pr": 1.0,
+        "brier_score": 0.0001,
+        "f1_macro": 0.9999
+      },
+      "training_time_seconds": 0.75,
+      "model_checkpoint": "diseases/diabetes/models/diabetes_lgbm_phase1_20260329_183322.joblib",
+      "notes": "Phase 1 knowledge distillation on NidaanKosh cross-sectional data"
+    },
+    {
+      "run_id": "liver_lgbm_phase1_20260329_183849",
+      "timestamp": "2026-03-29T18:38:49.998448+00:00",
+      "disease": "liver_fibrosis",
+      "phase": 1,
+      "algorithm": "LightGBM",
+      "dataset": "nidaankosh",
+      "n_train": 59032,
+      "n_test": 10418,
+      "hyperparameters": {
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "n_estimators": 200
+      },
+      "features": [
+        "ast",
+        "alt",
+        "platelets",
+        "ggt",
+        "alp",
+        "albumin",
+        "bilirubin_total",
+        "bilirubin_direct",
+        "protein_total",
+        "globulin",
+        "ag_ratio",
+        "glucose_fasting",
+        "hba1c",
+        "triglycerides",
+        "hdl",
+        "uric_acid",
+        "creatinine",
+        "ast_alt_ratio",
+        "fib4_score",
+        "apri_score",
+        "tg_hdl_ratio"
+      ],
+      "target": "fib4_class (0=low_risk, 1=indeterminate, 2=high_risk)",
+      "val_metrics": {
+        "auc_roc": 1.0,
+        "auc_pr": 0.9998,
+        "brier_score": 0.0008,
+        "f1_macro": 0.9964
+      },
+      "test_metrics": {
+        "auc_roc": 1.0,
+        "auc_pr": 0.9999,
+        "brier_score": 0.0004,
+        "f1_macro": 0.9971
+      },
+      "training_time_seconds": 0.65,
+      "model_checkpoint": "diseases/liver_fibrosis/models/liver_fibrosis_lgbm_phase1_20260329_183849.joblib",
+      "notes": "Phase 1 knowledge distillation on NidaanKosh. Target = FIB-4 classification."
+    }
+  ]
+}

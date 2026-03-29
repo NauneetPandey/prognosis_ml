@@ -1,0 +1,94 @@
+{
+  "disease": "liver_fibrosis",
+  "icd10": "K76.0",
+  "display_name": "Non-Alcoholic Fatty Liver Disease / Fibrosis (NAFLD/NASH)",
+  "description": "Risk of advanced liver fibrosis (F3-F4) based on blood biomarkers",
+  "population": "Indian adults (18+)",
+
+  "phase1": {
+    "description": "Knowledge distillation — train model to replicate FIB-4 and APRI scoring",
+    "primary_calculator": "fib4",
+    "secondary_calculator": "apri",
+    "tertiary_calculator": "de_ritis_ratio",
+    "target_type": "multiclass",
+    "n_classes": 3,
+    "class_labels": {
+      "0": "low_risk",
+      "1": "indeterminate",
+      "2": "high_risk"
+    },
+    "dataset": "nidaankosh",
+    "note": "NidaanKosh is cross-sectional. This does NOT predict future outcomes."
+  },
+
+  "phase2": {
+    "description": "Outcome fine-tuning — predict advanced fibrosis (F3-F4) confirmed by Fibroscan or biopsy",
+    "target_type": "binary",
+    "n_classes": 2,
+    "class_labels": {
+      "0": "no_advanced_fibrosis",
+      "1": "advanced_fibrosis"
+    },
+    "outcome_definition": "Fibroscan >= 8.0 kPa OR liver biopsy F3-F4 (Metavir)",
+    "alpha_threshold_n": 300,
+    "alpha_formula": "alpha = min(1.0, N_outcomes / 300)",
+    "minimum_labeled_cases": 300,
+    "status": "PENDING — pursuing ILBS Delhi cohort + supplementary ILPD dataset"
+  },
+
+  "supplementary_datasets": {
+    "ilpd": {
+      "name": "Indian Liver Patient Dataset (ILPD)",
+      "source": "UCI ML Repository",
+      "n_records": 583,
+      "population": "Indian patients, Andhra Pradesh",
+      "outcome": "liver_disease (1=yes, 0=no)",
+      "caveat": "Broad 'liver disease' label — not specifically fibrosis staging. Small dataset.",
+      "use": "Initial Phase 2 pipeline validation + supplementary training",
+      "path": "data/external/ilpd.csv"
+    }
+  },
+
+  "features": {
+    "primary": ["ast", "alt", "platelets"],
+    "secondary": ["ggt", "alp", "albumin", "bilirubin_total", "bilirubin_direct",
+                   "protein_total", "globulin", "ag_ratio"],
+    "tertiary": ["glucose_fasting", "hba1c", "triglycerides", "hdl", "uric_acid", "creatinine"],
+    "engineered": ["ast_alt_ratio", "fib4_score", "apri_score", "tg_hdl_ratio"]
+  },
+
+  "fib4_thresholds": {
+    "low_risk_upper": 1.30,
+    "indeterminate_upper": 2.67,
+    "high_risk_lower": 2.67,
+    "age_caveats": {
+      "young": "FIB-4 unreliable for age < 35 (high false positive rate)",
+      "elderly": "FIB-4 unreliable for age > 65 (high false positive rate)"
+    },
+    "npv_low": 0.90,
+    "ppv_high": 0.80,
+    "source": "Sterling RK et al., Hepatology 2006. DOI: 10.1002/hep.21178"
+  },
+
+  "apri_thresholds": {
+    "low_fibrosis_upper": 0.5,
+    "significant_fibrosis_lower": 1.5,
+    "ast_upper_limit_normal": 40,
+    "source": "Wai CT et al., Hepatology 2003. DOI: 10.1053/jhep.2003.50178"
+  },
+
+  "evaluation": {
+    "primary_metric": "auc_roc",
+    "target_phase1_auc": 0.85,
+    "target_phase2_auc": 0.82,
+    "minimum_acceptable_auc": 0.75,
+    "calibration_target_brier": 0.15
+  },
+
+  "algorithm_comparison": {
+    "candidates": ["LightGBM", "XGBoost", "LogisticRegression", "RandomForest", "GradientBoosting"],
+    "cv_folds": 5,
+    "split": { "train": 0.70, "val": 0.15, "test": 0.15 },
+    "stratify_by": "target"
+  }
+}

@@ -1,0 +1,11 @@
+Algorithm,AUC-ROC,AUC-PR,Brier Score,F1 (macro),N
+LightGBM_params0,1.0,1.0,0.0002,0.9997,13525
+LightGBM_params1,1.0,1.0,0.0002,0.9997,13525
+LightGBM_params2,1.0,1.0,0.0002,0.9997,13525
+LightGBM_params3,1.0,1.0,0.0002,0.9997,13525
+XGBoost_params0,1.0,1.0,0.0007,0.9985,13525
+XGBoost_params1,1.0,1.0,0.0008,0.9984,13525
+XGBoost_params2,1.0,1.0,0.0008,0.9984,13525
+RandomForest_params0,1.0,1.0,0.0459,0.9999,13525
+RandomForest_params1,1.0,1.0,0.0063,0.9998,13525
+RandomForest_params2,1.0,1.0,0.0012,0.9998,13525

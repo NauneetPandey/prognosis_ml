@@ -1,0 +1,31 @@
+{
+  "run_date": "2026-03-28T16:15:31.767943",
+  "canonical_map_size": 224,
+  "unit_fixes_applied": [
+    "glucose_fasting"
+  ],
+  "model_results": {
+    "t2dm": {
+      "n_patients": 38167,
+      "pct_prediabetic": 14.4,
+      "pct_diabetic": 70.2
+    },
+    "cvd": {
+      "n_patients": 89462,
+      "pct_high_ldl": 7.2
+    },
+    "ckd": {
+      "n_patients": 81197,
+      "pct_stage3plus": 5.7
+    },
+    "nafld": {
+      "n_patients": 11967,
+      "pct_high_fib4": 6.2
+    },
+    "thyroid": {
+      "n_patients": 28355,
+      "pct_hypothyroid": 27.9
+    }
+  },
+  "next_notebook": "03_model_validation.ipynb"
+}

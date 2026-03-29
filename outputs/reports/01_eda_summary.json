@@ -1,0 +1,15 @@
+{
+  "run_date": "2026-03-28T15:12:37.917063",
+  "n_patients": 96261,
+  "n_biomarker_cols": 38,
+  "overall_dqs_score": 84.88,
+  "recommendation": "RECOMMENDATION: USE",
+  "dqs_sub_scores": {
+    "Digit Preference (20%)": 90.62,
+    "Cross-Biomarker Consistency (25%)": 100,
+    "Implausible Values (10%)": 0,
+    "Missing Data Patterns (10%)": 90,
+    "Distribution Comparison (20%)": 100,
+    "Benford's Law (15%) [placeholder]": 85.0
+  }
+}
