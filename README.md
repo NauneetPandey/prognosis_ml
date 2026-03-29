@@ -372,7 +372,7 @@ We do not have long-term outcome data yet (who actually got sick). So Phase 1 is
 
 **Target:** The ADA (American Diabetes Association) 2023 classification — 3 classes based on HbA1c and fasting plasma glucose thresholds. This is a fully deterministic rule. Our ML model learns to replicate this rule using all available blood test features.
 
-**Why not just use the formula directly?** Two reasons. First, 38% of patients don't have HbA1c. A model that uses all other biomarkers can still estimate risk for those patients. Second, the model may discover that other biomarkers (GGT, uric acid, TG/HDL ratio) carry additional information beyond the threshold — which becomes more important in Phase 2.
+**Why not just use the formula directly?** Two reasons. First, 38% of patients don't have HbA1c. A model that uses all other biomarkers can still estimate risk for those patients. <mark>Second, the model may discover that other biomarkers (GGT, uric acid, TG/HDL ratio) carry additional information beyond the threshold — which becomes more important in Phase 2.</mark>
 
 **Feature set (16 features):** glucose_fasting, hba1c, triglycerides, hdl, total_cholesterol, ldl, non_hdl, uric_acid, alt, ast, ggt, creatinine, haemoglobin + 3 engineered (tg_hdl_ratio, ast_alt_ratio, non_hdl_calc)
 
