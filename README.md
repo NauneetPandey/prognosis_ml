@@ -435,7 +435,7 @@ The SHAP plot (see `diseases/liver_fibrosis/results/shap_summary_liver.png`) sho
 | Diabetes | **100.0%** | 0 |
 | Liver Fibrosis | **99.9%** | 5 patients |
 
-The 5 liver disagreements are cases where the model assigned a higher risk class than FIB-4. These could be legitimate discoveries — patients whose other biomarkers (GGT, bilirubin, albumin) suggest liver stress that FIB-4 alone underestimates. Worth reviewing in Phase 2.
+**<mark>The 5 liver disagreements are cases where the model assigned a higher risk class than FIB-4. These could be legitimate discoveries — patients whose other biomarkers (GGT, bilirubin, albumin) suggest liver stress that FIB-4 alone underestimates. Worth reviewing in Phase 2.</mark>**
 
 ---
 
